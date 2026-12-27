@@ -171,7 +171,7 @@ header.top{margin:0;border-radius:0;padding:10px max(16px,calc((100% - 1180px)/2
 .xmas-view{background:radial-gradient(circle at 92% 8%,#FFC94A33 0 120px,transparent 121px),radial-gradient(circle at 4% 96%,#E15C231F 0 90px,transparent 91px)}
 
 /* Asesoría */
-.planes{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.planes{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
 .plan{position:relative;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vh,22px);display:flex;flex-direction:column;gap:8px;background:#FFFFFF}
 .plan.top-p{border:2px solid var(--red);box-shadow:0 12px 28px #E15C2326}
 .plan .tag{position:absolute;top:-11px;left:16px;background:var(--red);color:#FFFFFF;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
@@ -499,7 +499,7 @@ body.sin-navidad .m-xmas,body.sin-navidad .tile.xmas,body.sin-navidad .t-xmas{di
       <a class="tile xmas" href="#navidad"><span class="ico" data-ico="estrella"></span><span class="tx"><em>Campaña navideña</em><b>Luces solares que no suben tu recibo</b><small>Guirnaldas, cortinas, figuras y packs para tu fachada</small></span><i class="go">›</i></a>
       <a class="tile" href="#generacion"><span class="ico" data-ico="sol"></span><span class="tx"><b>Kits y paneles solares</b><small>Kits, paneles, inversores, baterías y accesorios</small></span><i class="go">›</i></a>
       <a class="tile" href="#iluminacion"><span class="ico" data-ico="luz"></span><span class="tx"><b>Iluminación exterior</b><small>Reflectores, apliques, faroles y postes</small></span><i class="go">›</i></a>
-      <a class="tile" href="#asesoria"><span class="ico" data-ico="chat"></span><span class="tx"><b>Asesoría con ingeniero</b><small>30 o 60 min por Teams + informe</small></span><i class="go">›</i></a>
+      <a class="tile" href="#asesoria"><span class="ico" data-ico="chat"></span><span class="tx"><b>Asesoría con ingeniero</b><small>Te digo qué comprar · 100 % descontable de tu kit</small></span><i class="go">›</i></a>
     </div>
   </div>
   <ol class="pasos" aria-label="Cómo comprar">
@@ -909,8 +909,9 @@ const CONFIG = {
   // Asesorías: el precio y lo que incluye se leen de la hoja (códigos ase-express y ase-plus); esto es el respaldo
   asesorias: [
     { codigo: "gratis", nombre: "Cálculo rápido", precio: 0, incluye: ["Tu recibo y tu distrito", "Número de paneles y ahorro aproximado", "Inversión y años de retorno", "Al instante en esta web"] },
-    { codigo: "ase-express", nombre: "Asesoría Express", precio: 59, destacado: true, incluye: ["30 min por Teams", "Informe PDF Socio Solar", "Paneles, inversor y batería", "Producción mensual y ahorro estimado"] },
-    { codigo: "ase-plus", nombre: "Asesoría Plus", precio: 129, desde: true, incluye: ["60 min por Teams", "2 o 3 alternativas comparadas", "Lista de equipos con precios", "Retorno de inversión"] }
+    { codigo: "ase-express", nombre: "Asesoría Express", precio: 199, incluye: ["30 min por Teams", "Resumen escrito con tu sistema y ahorro", "7 días de consultas por WhatsApp", "100 % descontable si compras tu kit conmigo"] },
+    { codigo: "ase-plus", nombre: "Asesoría Plus", precio: 349, destacado: true, incluye: ["60 min por Teams", "Informe PDF con 2 o 3 alternativas", "Lista de equipos con precios y retorno", "15 días de consultas por WhatsApp", "100 % descontable si compras tu kit conmigo"] },
+    { codigo: "ase-proyecto", nombre: "Asesoría Proyecto", precio: 699, incluye: ["Diseño completo de tu sistema", "Reviso 2 o 3 cotizaciones de instaladores", "Te acompaño en la compra e instalación", "30 días de seguimiento por WhatsApp", "100 % descontable si compras tu kit conmigo"] }
   ]
 };
 /* ================================================= */
