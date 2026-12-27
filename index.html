@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Seguridad: solo se permite el código de esta página y las APIs solares indicadas. Sin rastreadores, sin anuncios, sin cookies. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://docs.google.com https://*.googleusercontent.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://re.jrc.ec.europa.eu https://power.larc.nasa.gov; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://docs.google.com https://*.googleusercontent.com https://script.google.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://re.jrc.ec.europa.eu https://power.larc.nasa.gov; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
 <meta name="robots" content="index, follow, noarchive">
@@ -896,7 +896,9 @@ const CONFIG = {
   m2Panel: 2.2,            // m² de techo por panel (incluye espacio de montaje)
   rendimientoRespaldo: 1500, // kWh por kWp al año si no hay datos solares en línea
   // Catálogo: enlace CSV de "Archivo > Compartir > Publicar en la Web" (solo la pestaña Productos)
-  catalogoCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSccyYZp7NbU4vklbRZ12CdKmZkVChkiFshjhH2_5fjm3FgVb_OBPNbMJqrzFjpezNyMUM3-Emh8jze/pub?gid=2035835181&single=true&output=csv",
+  catalogoCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSccyYZp7NbU4vklbRZ12CdKmZkVChkiFshjhH2_5fjm3FgVb_OBPNbMJqrzFjpezNyMUM3-Emh8jze/pub?gid=585012990&single=true&output=csv",
+  // Contador del simulador: cada cálculo se anota en la pestaña "Simulaciones" (sin datos personales)
+  contadorURL: "https://script.google.com/macros/s/AKfycbwP1K97Mpcl3ujyVkt9MdawbKsrYNoVMk6t2oD8VwETqXCDLBOBMIJ1zj9D67Yz9Mkw1w/exec",
   // Fotos y fichas PDF: viven en la app AppSheet (no en GitHub)
   appsheet: { app: "SocioSolarAdmin-6305359", tabla: "Productos" },
   // Campaña navideña: fechas de corte de envíos
@@ -1128,6 +1130,7 @@ $("calc").onclick = async () => {
       <p class="nota">Fuente solar: ${esc(sol.fuente)}. PVGIS entrega la producción FV horaria con las pérdidas configuradas en el modelo. La batería usa un supuesto de eficiencia de ida y vuelta de prediseño y DoD del 80 %.</p>
       <div class="card" style="margin-top:12px;background:var(--mint)"><b>Alcance</b><p class="nota" style="margin-bottom:0">Este resultado es un <b>prediseño energético</b>. No sustituye la ingeniería de detalle. No modela sombras cercanas, suciedad específica del sitio, temperatura medida del módulo, degradación anual, límites MPPT, Voc/Impp, cableado DC/AC, protecciones, cortocircuito, coordinación eléctrica, calidad de red, tarifa horaria, compensación de excedentes ni costos reales de equipos. La potencia de arranque de motores es solo una alerta y debe verificarse con las fichas técnicas.</p></div>`;
     horaria(-1); $("mesh").onchange = e => horaria(+e.target.value);
+    contar("detallado", { distrito: ultimo.lugar || "", resultado: `${R.N} paneles · ${NOMBRES_MODO[modo]}` });
     $("out").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch(e){ msg.className = "res err"; msg.textContent = "No se pudieron obtener los datos solares. Revisa tu conexión e intenta de nuevo."; }
   $("calc").disabled = false;
@@ -1202,6 +1205,7 @@ $("rCalc").onclick = async () => {
       <div class="cta2"><button class="btn" id="rWA" type="button">Cotizar por WhatsApp</button><a class="btn alt" href="#asesoria">Diseño exacto: Asesoría Express</a></div>
       <p class="nota" style="margin:4px 0 0">Estimación referencial para un sistema conectado a la red, sin batería, que cubre cerca del ${Math.round(CONFIG.cobertura*100)} % de tu consumo (el que ocurre de día). Supone ${sol$(CONFIG.tarifa)} por kWh; sol de tu zona: ${sol.fuente === "NASA POWER" ? `NASA POWER, ${fmt(sol.hsp,1)} kWh/m² al día` : "valor promedio estimado"}. El precio final depende de tu techo, tablero y equipos.</p>`;
     $("rWA").onclick = abrirEspecialista;
+    contar("rapido", { recibo, distrito: u.nombre, resultado: `${N} paneles` });
   } catch(e) {
     m.className = "res err"; m.textContent = "No se pudo calcular. Revisa tu conexión e intenta de nuevo.";
   }
@@ -1245,6 +1249,7 @@ function pintarEquipos2(){
   $("eTot").innerHTML = `<div class="eq-tot"><div><b>${sol$(totMes)}</b>al mes (${fmt(totKwh, 0)} kWh)</div><div><b>${sol$(totMes * 12)}</b>al año</div></div>
     ${filas.length > 1 ? `<p class="eq-top">El que más gasta: <b>${esc(mayor.n)}</b>, el ${fmt(mayor.mes / totMes * 100, 0)} % de este total.</p>` : ""}
     <div class="eq-cta"><button class="btn" type="button" id="eWA">Quiero bajar este gasto</button><button class="btn alt" type="button" id="ePan">¿Cuántos paneles cubren esto?</button></div>`;
+  if (!pintarEquipos2.contado){ pintarEquipos2.contado = true; contar("equipos", { recibo: Math.round(totMes), resultado: `${filas.length} equipo(s)` }); }
   $("eWA").onclick = () => {
     let txt = `Hola, Frances. Calculé el gasto de mis equipos en tu web: ${sol$(totMes)} al mes (${fmt(totKwh, 0)} kWh) y ${sol$(totMes * 12)} al año.`;
     txt += "\n" + filas.map(x => `- ${x.n}${x.q > 1 ? " x" + x.q : ""}: ${sol$(x.mes)} al mes`).join("\n");
@@ -1398,7 +1403,14 @@ function leerCSV(txt){
 }
 const esSi = v => /^(si|sí|s|x|1|true|verdadero)$/i.test(String(v).trim());
 const urlSegura = u => /^https:\/\//i.test(u) ? u : "";
-const numero = v => Number(String(v ?? "").replace(/[^\d.]/g, "")) || 0;
+const numero = v => { let t = String(v ?? "").trim(); if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, "").replace(",", "."); return Number(t.replace(/[^\d.]/g, "")) || 0; };
+/* Contador del simulador: envía solo tipo, recibo, distrito y resultado */
+function contar(tipo, datos){
+  try {
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(CONFIG.contadorURL || "")) return;
+    fetch(CONFIG.contadorURL, { method: "POST", mode: "no-cors", keepalive: true, credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ tipo, ...datos }) }).catch(() => {});
+  } catch(e){}
+}
 const soles = n => "S/ " + Number(n).toLocaleString("es-PE", { maximumFractionDigits: 2 });
 /* Fotos y fichas: se suben desde la app AppSheet (columnas foto_app y ficha_app) */
 function archivoApp(v, pdf){
@@ -1444,7 +1456,8 @@ function precioDe(p){
   const pre = tipo === "desde" ? "<small>Desde</small> " : "", preT = tipo === "desde" ? "desde " : "";
   if (!n || tipo === "consultar") return { html: "Precio a consultar", txt: of ? `${of.pct} % de descuento` : "", q: true, of };
   if (!of) return { html: pre + soles(n), txt: preT + soles(n) };
-  const fin = Math.round(n * (1 - of.pct / 100) * 100) / 100;
+  const pc = numero(p.precio_campana);
+  const fin = pc > 0 && pc < n ? pc : Math.round(n * (1 - of.pct / 100) * 100) / 100;
   return { of, orig: n, fin, html: pre + soles(fin),
     txt: `${preT}${soles(fin)} con ${of.pct} % de descuento${of.camp ? " de " + of.camp : ""}, antes ${soles(n)}` };
 }
@@ -1454,7 +1467,7 @@ function tarjeta(p){
   const stockN = p.stock === "" || p.stock == null ? null : numero(p.stock);
   const agotado = stockN !== null && stockN <= 0;
   const feats = (p.caracteristicas || "").split(";").map(x => x.trim()).filter(Boolean).slice(0, 3);
-  const badge = pr.of ? `<span class="dto">−${fmt(pr.of.pct, 1)}%</span><span class="camp-tag">${esc(pr.of.camp || "Oferta")}${pr.of.quedan ? `<small>${esc(pr.of.quedan)}</small>` : ""}</span>` : "";
+  const badge = pr.of ? `<span class="dto">−${fmt(pr.of.pct, 1)}%</span><span class="camp-tag"${/^#[0-9a-f]{6}$/i.test(p.campana_color || "") ? ` style="background:${p.campana_color}"` : ""}>${esc(pr.of.camp || "Oferta")}${pr.of.quedan ? `<small>${esc(pr.of.quedan)}</small>` : ""}</span>` : "";
   const ph = foto
     ? `<div class="ph">${badge}<img src="${esc(foto)}" alt="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sin');this.remove()"><span class="ico-alt">${ICONOS[ICONO_COL[p.coleccion]] || ICONOS.sol}</span></div>`
     : `<div class="ph sin">${badge}${ICONOS[ICONO_COL[p.coleccion]] || ICONOS.sol}</div>`;
