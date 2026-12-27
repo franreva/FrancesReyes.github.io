@@ -1575,12 +1575,12 @@ async function cargarCatalogo(){
     const r = await fetch(CONFIG.catalogoCSV, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
     if (!r.ok) throw new Error(r.status);
     catTodos = leerCSV(await r.text());
+    // La sección Navidad depende solo de la campaña (Activar/Finalizar en AppSheet → columna navidad_activa)
+    const hayNavidad = esSi((catTodos[0] || {}).navidad_activa);
     catProductos = catTodos
-      .filter(p => p.nombre && esSi(p.mostrar_web))
+      .filter(p => p.nombre && esSi(p.mostrar_web) && (hayNavidad || p.coleccion !== "Navidad"))
       .sort((a, b) => (Number(a.orden) || 999) - (Number(b.orden) || 999));
     cajas.forEach(montarSeccion);
-    // Navidad se muestra solo si hay productos de esa colección visibles (se controla desde AppSheet: mostrar_web)
-    const hayNavidad = catProductos.some(p => p.coleccion === "Navidad");
     document.body.classList.toggle("sin-navidad", !hayNavidad);
     if (!hayNavidad && location.hash === "#navidad") location.hash = "#inicio";
     if (productoPendiente) mostrarProducto(productoPendiente);
