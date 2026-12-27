@@ -9,7 +9,7 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
 <meta name="robots" content="index, follow, noarchive">
 <title>Socio Solar | Energía solar en todo el Perú</title>
-<meta name="description" content="Kits solares, iluminación exterior, luces navideñas solares y asesoría de un ingeniero en energía. Calcula tu ahorro gratis y pide por WhatsApp. Envíos a todo el Perú.">
+<meta name="description" content="Kits solares, iluminación exterior solar y asesoría de un ingeniero en energía. Calcula tu ahorro gratis y pide por WhatsApp. Envíos a todo el Perú.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2760%27 fill=%27%2314213D%27/%3E%3Cg transform=%27translate(12 6) scale(.8)%27%3E%3Cpath d=%27M22 58A38 38 0 0 1 98 58Z%27 fill=%27%23FFC94A%27/%3E%3Crect x=%278%27 y=%2764%27 width=%27104%27 height=%279%27 rx=%274.5%27 fill=%27%23E15C23%27/%3E%3Crect x=%2730%27 y=%2782%27 width=%2760%27 height=%277%27 rx=%273.5%27 fill=%27%23F59E2E%27/%3E%3Crect x=%2744%27 y=%2796%27 width=%2732%27 height=%277%27 rx=%273.5%27 fill=%27%23F59E2E%27/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#14213D">
 <style>
@@ -358,6 +358,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .home,.sim,.planes,.cat{flex:1 0 auto;min-height:auto}
 .top-wa{display:none}
 .tabbar{display:none}
+body.sin-navidad .m-xmas,body.sin-navidad .tile.xmas,body.sin-navidad .t-xmas{display:none!important}
 .menu a.m-xmas{color:#FFD5D5}.menu a.m-xmas.on{background:var(--xmas);color:#FFFFFF}
 /* Tarjetas de inicio */
 .tiles{grid-template-columns:repeat(3,1fr)}
@@ -401,6 +402,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .tabbar a.on span{color:var(--red)}
   .tabbar a.t-xmas{color:var(--xmas)}
   .tabbar a.t-xmas.on{color:var(--xmas);background:#FDECEC}
+  body.sin-navidad .tabbar{grid-template-columns:repeat(5,1fr)}
   .view{padding:14px 16px 16px;gap:12px}
   .eyebrow{font-size:11px}
   .vhead h2{font-size:23px;margin:2px 0 4px}
@@ -1577,6 +1579,10 @@ async function cargarCatalogo(){
       .filter(p => p.nombre && esSi(p.mostrar_web))
       .sort((a, b) => (Number(a.orden) || 999) - (Number(b.orden) || 999));
     cajas.forEach(montarSeccion);
+    // Navidad se muestra solo si hay productos de esa colección visibles (se controla desde AppSheet: mostrar_web)
+    const hayNavidad = catProductos.some(p => p.coleccion === "Navidad");
+    document.body.classList.toggle("sin-navidad", !hayNavidad);
+    if (!hayNavidad && location.hash === "#navidad") location.hash = "#inicio";
     if (productoPendiente) mostrarProducto(productoPendiente);
     const ofs = catProductos.map(p => ({ p, of: ofertaDe(p) })).filter(x => x.of && x.p.coleccion !== "Servicios");
     if (ofs.length){
