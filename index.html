@@ -305,29 +305,29 @@ header.top{margin:0;border-radius:0;padding:10px max(16px,calc((100% - 1180px)/2
 }
 
 /* ===== Ofertas tipo e-commerce ===== */
-.promo-bar{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 16px;background:linear-gradient(90deg,#C81E1E,#E15C23);color:#FFFFFF;font-size:14px;text-decoration:none;text-align:center;position:relative;z-index:15}
+.promo-bar{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 16px;background:var(--camp);color:#FFFFFF;font-size:14px;text-decoration:none;text-align:center;position:relative;z-index:15}
 .promo-bar[hidden]{display:block;height:0;padding:0;overflow:hidden}
-.promo-bar b{background:#FFFFFF;color:#C81E1E;border-radius:999px;padding:1px 10px;font-size:13px;letter-spacing:.3px}
+.promo-bar b{background:#FFFFFF;color:var(--camp);border-radius:999px;padding:1px 10px;font-size:13px;letter-spacing:.3px}
 .promo-bar u{font-weight:700}
 .prod .ph{position:relative}
-.dto{position:absolute;top:10px;left:10px;z-index:2;background:#C81E1E;color:#FFFFFF;font-weight:800;font-size:15px;line-height:1;padding:7px 9px;border-radius:8px;box-shadow:0 2px 6px #0003}
+.dto{position:absolute;top:10px;left:10px;z-index:2;background:var(--camp);color:#FFFFFF;font-weight:800;font-size:15px;line-height:1;padding:7px 9px;border-radius:8px;box-shadow:0 2px 6px #0003}
 .prod.con-oferta{border-color:#F3B7B7}
 .fila-cat{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .fila-cat .stk{white-space:nowrap}
-.camp-tag{position:absolute;top:10px;right:10px;z-index:2;background:#FFFFFF;color:#C81E1E;border:1px solid #F3B7B7;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800;line-height:1.15;text-align:right;max-width:60%}
+.camp-tag{position:absolute;top:10px;right:10px;z-index:2;background:#FFFFFF;color:var(--camp);border:1px solid var(--camp);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800;line-height:1.15;text-align:right;max-width:60%}
 .camp-tag small{display:block;font-size:10.5px;font-weight:600;color:var(--muted)}
 .camp-tag[style] small{color:rgba(255,255,255,.88)}
-.camp b{display:inline-block;background:#FDECEC;color:#C81E1E;border-radius:6px;padding:2px 7px;font-weight:800;letter-spacing:.2px}
-.prod .precio.oferta{font-size:24px;color:#C81E1E;line-height:1.1}
+.camp b{display:inline-block;background:#F4F5F7;color:var(--camp);border-radius:6px;padding:2px 7px;font-weight:800;letter-spacing:.2px}
+.prod .precio.oferta{font-size:24px;color:var(--camp);line-height:1.1}
 .antes{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
 .antes s{color:var(--muted)}
 .ahorro{color:#1B7F3B;font-weight:700}
-.dto-txt{display:inline-block;background:#C81E1E;color:#FFFFFF;font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;vertical-align:middle}
+.dto-txt{display:inline-block;background:var(--camp);color:#FFFFFF;font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;vertical-align:middle}
 .prod .stk{font-size:12px;font-weight:700}
 .prod .stk.ok{color:#1B7F3B}.prod .stk.poco{color:#C81E1E}.prod .stk.ago{color:var(--muted)}.prod .stk.conf{color:var(--muted);font-weight:600}
 .prod.agotado .ph{filter:grayscale(1);opacity:.6}
-.subtabs .chip.chip-of{border-color:#C81E1E;color:#C81E1E;font-weight:700}
-.subtabs .chip.chip-of[aria-pressed="true"]{background:#C81E1E;color:#FFFFFF;border-color:#C81E1E}
+.subtabs .chip.chip-of{border-color:var(--camp);color:var(--camp);font-weight:700}
+.subtabs .chip.chip-of[aria-pressed="true"]{background:var(--camp);color:#FFFFFF;border-color:var(--camp)}
 .xmas-view .prod .precio.oferta{color:#C81E1E}
 @media (max-width:560px){.promo-bar{font-size:12.5px;padding:6px 10px;gap:6px}.promo-bar span{display:none}.dto{font-size:14px;padding:6px 8px}.prod .precio.oferta{font-size:22px}}
 @media (max-height:700px){
@@ -354,7 +354,7 @@ header.top{margin:0;border-radius:0;padding:10px max(16px,calc((100% - 1180px)/2
 @media (prefers-reduced-motion:reduce){.view,.view.on,.track{transition:none;scroll-behavior:auto}}
 /* ===== v3: legibilidad móvil, Navidad en rojo y navegación tipo app ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-:root{--xmas:#C81E1E;--xmas2:#8E0F1E}
+:root{--xmas:#C81E1E;--xmas2:#8E0F1E;--camp:#C81E1E}
 .home,.sim,.planes,.cat{flex:1 0 auto;min-height:auto}
 .top-wa{display:none}
 .tabbar{display:none}
@@ -1585,6 +1585,9 @@ async function cargarCatalogo(){
     if (!hayNavidad && location.hash === "#navidad") location.hash = "#inicio";
     if (productoPendiente) mostrarProducto(productoPendiente);
     const ofs = catProductos.map(p => ({ p, of: ofertaDe(p) })).filter(x => x.of && x.p.coleccion !== "Servicios");
+    // Color de la campaña activa (definido en AppSheet) para barra, etiquetas y precios de oferta
+    const colCamp = (catProductos.find(p => p.campana_id && /^#[0-9a-f]{6}$/i.test(p.campana_color || "")) || {}).campana_color;
+    if (colCamp) document.documentElement.style.setProperty("--camp", colCamp);
     if (ofs.length){
       const top = ofs.reduce((a, x) => x.of.pct > a.of.pct ? x : a, ofs[0]);
       const VISTA = { "Generación": "generacion", "Iluminación exterior": "iluminacion", "Navidad": "navidad" };
