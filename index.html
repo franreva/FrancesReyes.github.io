@@ -1572,7 +1572,7 @@ async function cargarCatalogo(){
   const cajas = document.querySelectorAll(".cat[data-col]");
   try {
     if (!/^https:\/\/docs\.google\.com\//.test(CONFIG.catalogoCSV)) throw new Error("sin enlace");
-    const r = await fetch(CONFIG.catalogoCSV, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+    const r = await fetch(CONFIG.catalogoCSV + "&t=" + Date.now(), { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
     if (!r.ok) throw new Error(r.status);
     catTodos = leerCSV(await r.text());
     // La sección Navidad depende solo de la campaña (Activar/Finalizar en AppSheet → columna navidad_activa)
